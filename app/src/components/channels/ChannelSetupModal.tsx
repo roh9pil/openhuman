@@ -13,6 +13,7 @@ import { renderChannelIcon } from './channelIcon';
 import DiscordConfig from './DiscordConfig';
 import TelegramConfig from './TelegramConfig';
 import YuanbaoConfig from './YuanbaoConfig';
+import CredentialChannelConfig from './CredentialChannelConfig';
 
 interface ChannelSetupModalProps {
   definition: ChannelDefinition;
@@ -29,6 +30,8 @@ function ChannelConfigContent({ definition }: { definition: ChannelDefinition })
       return <DiscordConfig definition={definition} />;
     case 'yuanbao':
       return <YuanbaoConfig definition={definition} />;
+    case 'mattermost':
+      return <CredentialChannelConfig definition={definition} />;
     default:
       return (
         <p className="text-sm text-stone-400 dark:text-neutral-500 py-4">

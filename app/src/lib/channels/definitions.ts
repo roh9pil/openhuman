@@ -236,4 +236,62 @@ export const FALLBACK_DEFINITIONS: ChannelDefinition[] = [
     ],
     capabilities: ['send_text', 'receive_text'],
   },
+  {
+    id: 'mattermost',
+    display_name: 'Mattermost',
+    description: 'Send and receive messages via your Mattermost server.',
+    icon: 'mattermost',
+    auth_modes: [
+      {
+        mode: 'bot_token',
+        description: 'Provide your Mattermost server URL and Bot Token.',
+        fields: [
+          {
+            key: 'url',
+            label: 'Server URL',
+            field_type: 'string',
+            required: true,
+            placeholder: 'https://mattermost.example.com',
+          },
+          {
+            key: 'bot_token',
+            label: 'Bot Token',
+            field_type: 'secret',
+            required: true,
+            placeholder: 'Your Mattermost bot token',
+          },
+          {
+            key: 'channel_id',
+            label: 'Channel ID',
+            field_type: 'string',
+            required: false,
+            placeholder: 'Optional: default channel ID',
+          },
+          {
+            key: 'allowed_users',
+            label: 'Allowed Users',
+            field_type: 'string',
+            required: false,
+            placeholder: 'Comma-separated user IDs',
+          },
+          {
+            key: 'thread_replies',
+            label: 'Thread Replies',
+            field_type: 'boolean',
+            required: false,
+            placeholder: 'True to reply in thread',
+          },
+          {
+            key: 'mention_only',
+            label: 'Mention Only',
+            field_type: 'boolean',
+            required: false,
+            placeholder: 'True to only respond to mentions',
+          },
+        ],
+        auth_action: undefined,
+      },
+    ],
+    capabilities: ['send_text', 'receive_text', 'threaded_replies', 'typing'],
+  },
 ];
