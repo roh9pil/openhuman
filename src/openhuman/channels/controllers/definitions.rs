@@ -161,7 +161,72 @@ pub fn all_channel_definitions() -> Vec<ChannelDefinition> {
         lark_definition(),
         dingtalk_definition(),
         yuanbao_definition(),
+        mattermost_definition(),
     ]
+}
+
+fn mattermost_definition() -> ChannelDefinition {
+    ChannelDefinition {
+        id: "mattermost",
+        display_name: "Mattermost",
+        description: "Send and receive messages via your Mattermost server.",
+        icon: "mattermost",
+        auth_modes: vec![AuthModeSpec {
+            mode: ChannelAuthMode::BotToken,
+            description: "Provide your Mattermost server URL and Bot Token.",
+            fields: vec![
+                FieldRequirement {
+                    key: "url",
+                    label: "Server URL",
+                    field_type: "string",
+                    required: true,
+                    placeholder: "https://mattermost.example.com",
+                },
+                FieldRequirement {
+                    key: "bot_token",
+                    label: "Bot Token",
+                    field_type: "secret",
+                    required: true,
+                    placeholder: "Your Mattermost bot token",
+                },
+                FieldRequirement {
+                    key: "channel_id",
+                    label: "Channel ID",
+                    field_type: "string",
+                    required: false,
+                    placeholder: "Optional: default channel ID",
+                },
+                FieldRequirement {
+                    key: "allowed_users",
+                    label: "Allowed Users",
+                    field_type: "string",
+                    required: false,
+                    placeholder: "Comma-separated user IDs",
+                },
+                FieldRequirement {
+                    key: "thread_replies",
+                    label: "Thread Replies",
+                    field_type: "boolean",
+                    required: false,
+                    placeholder: "True to reply in thread",
+                },
+                FieldRequirement {
+                    key: "mention_only",
+                    label: "Mention Only",
+                    field_type: "boolean",
+                    required: false,
+                    placeholder: "True to only respond to mentions",
+                },
+            ],
+            auth_action: None,
+        }],
+        capabilities: vec![
+            "send_text".to_string(),
+            "receive_text".to_string(),
+            "threaded_replies".to_string(),
+            "typing".to_string(),
+        ],
+    }
 }
 
 /// Look up a channel definition by id.
